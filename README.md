@@ -37,6 +37,14 @@ Notes and limits:
 - **Transcoding is CPU-only** (no GPU on Railway) — fine for typical radio bitrates.
 - Volume size is plan-dependent; a large music library needs a plan with a bigger volume cap.
 
+### Upgrading to 0.24.4
+
+0.24.4 is a security release. This template's image also fixes two bugs in its new URL check, which otherwise stops webhooks and live now-playing updates. To upgrade a running deploy, set the service's image to the one in [template-config.json](https://github.com/two-workspaces/azuracast/blob/main/template-config.json); the database migrates itself on the next boot. Afterwards:
+
+- **Managing SFTP users has its own permission.** Roles that could delete media get it automatically. Roles with only "Manage Station Media" lose access to SFTP users until you grant it.
+- **Manual backups need a storage location** when started from the web interface or the API.
+- **Rotate secrets that were in the audit log.** New entries hide them, but passwords and tokens in older entries stay readable.
+
 ## Why Deploy AzuraCast on Railway?
 
 Railway is a singular platform to deploy your infrastructure stack. Railway will host your infrastructure so you don't have to deal with configuration, while allowing you to vertically and horizontally scale it.
